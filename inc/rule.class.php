@@ -2402,7 +2402,6 @@ class PluginStatecheckRule extends Rule {
 					  ]);
         if (count($result) > 0)
 		foreach ($result as $data) {
-		$data=$DB->fetchAssoc($result);
 		$class = new $data['class'];
 		// get the table of searchable fields ('field'), containing the field description in current language ('name')
 //		$tab = $class->getsearchOptions();
