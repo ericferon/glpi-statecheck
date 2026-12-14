@@ -304,14 +304,14 @@ class PluginStatecheckRuleAction extends RuleAction {
    function getStatecheckRuleActions($ID) {
       global $DB;
 
-      $sql = "SELECT *
-              FROM `".$this->getTable()."`
-              WHERE `".static::$items_id."` = '$ID'
-              ORDER BY `id`";
-      $result = $DB->doQuery($sql);
+      $sql = [
+            'FROM' => $this->getTable(),
+            'WHERE' => [static::$items_id => (int) $ID],
+            'ORDER' => 'id'
+			];
 
       $rules_actions = [];
-      while ($rule = $DB->fetchAssoc($result)) {
+      foreach ($DB->request($sql) as $rule) {
          $tmp             = new self();
          $tmp->fields     = $rule;
          $rules_actions[] = $tmp;
@@ -469,11 +469,13 @@ class PluginStatecheckRuleAction extends RuleAction {
          $actions_options = $rule->getAllActions();
 
          $actions = [];
-         $res     = $DB->doQuery("SELECT `field`
-                                FROM `".$this->getTable()."`
-                                WHERE `".static::$items_id."` = '".$plugin_statecheck_rules_id."'");
+         $res = [
+            'SELECT' => 'field',
+            'FROM' => $this->getTable(),
+            'WHERE' => [static::$items_id => (int) $plugin_statecheck_rules_id]
+			];
 
-         while ($action = $DB->fetchAssoc($res)) {
+         foreach ($DB->request($res) as $action) {
             if (isset($actions_options[$action["field"]])
                  && ($action["field"] != 'groups_id_validate')
                  && ($action["field"] != 'users_id_validate')

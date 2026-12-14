@@ -24,7 +24,7 @@
  --------------------------------------------------------------------------
  */
 
-define('PLUGIN_STATECHECK_VERSION', '2.4.10');
+define('PLUGIN_STATECHECK_VERSION', '2.4.11');
 
 // Minimal GLPI version, inclusive
 define('PLUGIN_STATECHECK_MIN_GLPI', '12.0.0');
